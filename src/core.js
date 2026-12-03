@@ -240,8 +240,8 @@ export function resultFromParse(json) {
   return { status: 'ok', title: data.parse.title, fields: parseInput(data.parse.wikitext || '') };
 }
 
-// Shared cache + fetch flow. `fetchParse(appId)` returns the parse API JSON text,
-// '' when PCGamingWiki has no page, and throws on network errors.
+// Shared cache + fetch flow. `fetchParse(appId)` returns the parse API response
+// (JSON text or parsed object), '' when PCGamingWiki has no page, and throws on errors.
 export async function run(doc, href, storage, fetchParse) {
   const appId = getAppId(href);
   if (!appId) return;
@@ -258,6 +258,7 @@ export async function run(doc, href, storage, fetchParse) {
     const body = await fetchParse(appId);
     result = body ? resultFromParse(body) : { status: 'missing' };
   } catch (e) {
+    console.warn('[steam-dualsense-info]', e);
     if (cached) { render(doc, appId, cached.r); return; }
     render(doc, appId, { status: 'error' });
     return;
