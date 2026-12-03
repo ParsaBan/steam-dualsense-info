@@ -49,6 +49,12 @@ test('no dualsense features', () => {
   assert.equal(r['Haptic feedback'].state, 'no');
 });
 
+test('parse response as an already-parsed object', () => {
+  const r = resultFromParse(JSON.parse(fixture('Cyberpunk_2077')));
+  assert.equal(r.status, 'ok');
+  assert.equal(r.title, 'Cyberpunk 2077');
+});
+
 test('missing page', () => {
   assert.deepEqual(resultFromParse(fixture('missing')), { status: 'missing' });
 });

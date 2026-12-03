@@ -3,9 +3,10 @@
 // @ts-ignore: plain JS shared with the userscript
 import { run } from '../../src/core.js';
 
-async function fetchParse(appId: string): Promise<string> {
-  const body: string = await backend.fetch_pcgw(appId);
-  if (body.startsWith('error:')) throw new Error(body.slice(6));
+// Millennium parses JSON-looking return values, so the body may arrive as an object.
+async function fetchParse(appId: string): Promise<unknown> {
+  const body: unknown = await backend.fetch_pcgw(appId);
+  if (typeof body === 'string' && body.startsWith('error:')) throw new Error(body.slice(6));
   return body;
 }
 
