@@ -4,7 +4,7 @@ Adds a DualSense panel to Steam store pages, using data from [PCGamingWiki](http
 
 It shows adaptive triggers, haptic feedback, light bar, motion sensors, speaker, button prompts, supported controller models, connection type and Steam Input. Hover a value to read the wiki's notes, e.g. "haptics only work wired with Steam Input off".
 
-Data is read live from the game's PCGamingWiki page and cached for 12 hours, so wiki edits show up without updating the script.
+Data is read live from the game's PCGamingWiki page and cached for 12 hours.
 
 ## Install
 
@@ -23,11 +23,11 @@ Requires [Millennium](https://steambrew.app).
 2. Put it in `<Steam folder>\millennium\plugins\`.
 3. Restart Steam, then enable DualSense Info under Steam > Millennium > Plugins.
 
-The plugin only adds a block to store pages. It doesn't patch Steam's UI, so Steam updates shouldn't break it.
+The plugin only adds a block to store pages. Steam updates shouldn't break it.
 
 ## Missing or wrong data
 
-The panel shows whatever PCGamingWiki has. If a game is missing info or has it wrong, fix it on the wiki using the Edit link in the panel. Everyone using this, and the wiki itself, gets the fix.
+The panel shows whatever PCGamingWiki has. If a game is missing info or has it wrong, fix it on the wiki using the Edit link in the panel.
 
 Mic support isn't tracked by PCGamingWiki, so it isn't shown.
 
@@ -43,7 +43,7 @@ cd millennium && npm install && npm run build   # packs and installs into Millen
 - `src/userscript.js` fetches with `GM_xmlhttpRequest`. Steam's CSP blocks a plain `fetch`.
 - `millennium/` fetches through a Lua backend for the same reason.
 
-Commit the rebuilt `dist/` with your changes; CI checks it. Keep the version in `package.json` and `millennium/millennium.toml` the same. Pushing a `v*` tag publishes a release.
+Commit the rebuilt `dist/` with your changes. Keep the version in `package.json` and `millennium/millennium.toml` the same. Pushing a `v*` tag publishes a release.
 
 ## License
 
