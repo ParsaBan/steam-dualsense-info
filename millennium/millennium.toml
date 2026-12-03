@@ -1,0 +1,19 @@
+[plugin]
+id = "steam-dualsense-info"
+name = "DualSense Info"
+version = "1.0.0"
+author = "ParsaBan"
+description = "Shows DualSense feature support from PCGamingWiki on Steam store pages."
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
+
+[webkit]
+entry = "webview/preload.ts"
+
+[compiler]
+output_path = "auto"

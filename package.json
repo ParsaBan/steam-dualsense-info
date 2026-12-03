@@ -1,0 +1,16 @@
+{
+  "name": "steam-dualsense-info",
+  "version": "1.0.0",
+  "description": "DualSense feature support from PCGamingWiki on Steam store pages.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ParsaBan/steam-dualsense-info.git"
+  },
+  "scripts": {
+    "build": "node scripts/build-userscript.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
