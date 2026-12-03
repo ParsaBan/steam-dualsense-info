@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Steam DualSense Info
 // @namespace    https://github.com/ParsaBan/steam-dualsense-info
-// @version      1.0.0
+// @version      1.0.1
 // @description  Shows DualSense feature support from PCGamingWiki on Steam store pages.
 // @match        https://store.steampowered.com/app/*
+// @noframes
 // @grant        GM_xmlhttpRequest
 // @connect      www.pcgamingwiki.com
 // @homepageURL  https://github.com/ParsaBan/steam-dualsense-info
@@ -305,6 +306,7 @@ async function fetchParse(appId) {
   if (!title) return '';
   const res = await gmGet(parseApiUrl(title));
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+  if (res.responseText.length > 2 * 1024 * 1024) throw new Error('response too large');
   return res.responseText;
 }
 

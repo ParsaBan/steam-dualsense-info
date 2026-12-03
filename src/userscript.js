@@ -20,6 +20,7 @@ async function fetchParse(appId) {
   if (!title) return '';
   const res = await gmGet(parseApiUrl(title));
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+  if (res.responseText.length > 2 * 1024 * 1024) throw new Error('response too large');
   return res.responseText;
 }
 

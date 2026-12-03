@@ -4,6 +4,7 @@ local http       = require("http")
 
 local UA = "steam-dualsense-info (+https://github.com/ParsaBan/steam-dualsense-info)"
 local PCGW = "https://www.pcgamingwiki.com"
+local MAX_BODY = 2 * 1024 * 1024
 
 local function urlencode(s)
     return (s:gsub("[^%w%-_%.~]", function(c) return string.format("%%%02X", string.byte(c)) end))
@@ -35,9 +36,10 @@ function fetch_pcgw(appid)
 
     local url = PCGW .. "/w/api.php?action=parse&format=json&formatversion=2&prop=wikitext&redirects=1&page="
         .. urlencode(title:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
-    local res, err2 = http.get(url, { user_agent = UA, timeout = 15 })
+    local res, err2 = http.get(url, { follow_redirects = false, user_agent = UA, timeout = 15 })
     if not res then return "error:" .. tostring(err2) end
     if res.status ~= 200 then return "error:HTTP " .. res.status end
+    if #res.body > MAX_BODY then return "error:response too large" end
     return res.body
 end
 

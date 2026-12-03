@@ -17,6 +17,7 @@ const header = `// ==UserScript==
 // @version      ${version}
 // @description  Shows DualSense feature support from PCGamingWiki on Steam store pages.
 // @match        https://store.steampowered.com/app/*
+// @noframes
 // @grant        GM_xmlhttpRequest
 // @connect      www.pcgamingwiki.com
 // @homepageURL  ${repo}
