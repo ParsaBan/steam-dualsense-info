@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Steam DualSense Info
 // @namespace    https://github.com/ParsaBan/steam-dualsense-info
-// @version      1.0.3
+// @version      1.0.4
 // @description  Shows DualSense feature support from PCGamingWiki on Steam store pages.
 // @match        https://store.steampowered.com/app/*
 // @noframes
@@ -170,6 +170,7 @@ const CSS = `
 #${PANEL_ID} .sdi-note{cursor:help;border-bottom:1px dotted #626366}
 #${PANEL_ID} .sdi-foot{margin-top:6px;font-size:11px}
 #${PANEL_ID} .sdi-foot a{color:#66c0f4}
+#${PANEL_ID} .sdi-foot a.sdi-update{color:#a4d007}
 #${PANEL_ID} .sdi-msg{font-size:12px;color:#8f98a0}
 #${TIP_ID}{position:fixed;z-index:10000;max-width:280px;padding:6px 8px;border-radius:3px;
   background:#3d4450;color:#dcdedf;font-size:12px;line-height:16px;white-space:normal;
@@ -305,6 +306,38 @@ function resultFromParse(json) {
   const data = typeof json === 'string' ? JSON.parse(json) : json;
   if (!data || data.error || !data.parse) return { status: 'missing' };
   return { status: 'ok', title: data.parse.title, fields: parseInput(data.parse.wikitext || '') };
+}
+
+// 1 if a > b, -1 if a < b, 0 if equal. Accepts "1.2.3" or "v1.2.3".
+function compareVersions(a, b) {
+  const pa = String(a).replace(/^v/, '').split('.').map(Number);
+  const pb = String(b).replace(/^v/, '').split('.').map(Number);
+  for (let i = 0; i < 3; i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
+// Adds an "Update available" link to the panel footer when `latest` is newer.
+// `getLatest()` returns a tag like "v1.2.3" or ''. Checked at most once a day.
+async function checkForUpdate(doc, storage, current, getLatest, releasesUrl) {
+  const key = 'sdi:latest';
+  let latest = '';
+  try {
+    const c = JSON.parse(storage.getItem(key) || 'null');
+    if (c && Date.now() - c.t < 24 * 60 * 60 * 1000) latest = c.v;
+    else throw new Error('stale');
+  } catch {
+    try { latest = String(await getLatest() || ''); } catch { latest = ''; }
+    try { storage.setItem(key, JSON.stringify({ t: Date.now(), v: latest })); } catch { /* quota */ }
+  }
+  if (!/^v\d+\.\d+\.\d+$/.test(latest) || compareVersions(latest, current) <= 0) return;
+  const foot = doc.querySelector(`#${PANEL_ID} .sdi-foot`);
+  if (!foot || foot.querySelector('.sdi-update')) return;
+  const a = link(doc, `${releasesUrl}/tag/${encodeURIComponent(latest)}`, `Update available (${latest})`);
+  a.className = 'sdi-update';
+  foot.append(doc.createTextNode(' · '), a);
 }
 
 // Shared cache + fetch flow. `fetchParse(appId)` returns the parse API response

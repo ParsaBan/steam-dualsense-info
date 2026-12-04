@@ -1,7 +1,7 @@
 [plugin]
 id = "steam-dualsense-info"
 name = "DualSense Info"
-version = "1.0.3"
+version = "1.0.4"
 author = "ParsaBan"
 description = "Shows DualSense feature support from PCGamingWiki on Steam store pages."
 

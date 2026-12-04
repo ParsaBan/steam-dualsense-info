@@ -25,6 +25,8 @@ Requires [Millennium](https://steambrew.app).
 
 The plugin only adds a block to store pages. Steam updates shouldn't break it.
 
+When a new release is out, the panel shows an "Update available" link. Download the new `.star` and replace the old one.
+
 ## Missing or wrong data
 
 The panel shows whatever PCGamingWiki has. If a game is missing info or has it wrong, fix it on the wiki using the Edit link in the panel.

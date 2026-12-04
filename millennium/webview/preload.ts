@@ -1,7 +1,11 @@
 // Runs in Steam's browser views. Only acts on store app pages and only touches
 // the page DOM, so Steam client updates don't affect it.
 // @ts-ignore: plain JS shared with the userscript
-import { run } from '../../src/core.js';
+import { run, checkForUpdate } from '../../src/core.js';
+
+// Kept in sync with package.json and millennium.toml by scripts/build-userscript.mjs.
+const VERSION = '1.0.4';
+const RELEASES = 'https://github.com/ParsaBan/steam-dualsense-info/releases';
 
 // Millennium parses JSON-looking return values, so the body may arrive as an object.
 async function fetchParse(appId: string): Promise<unknown> {
@@ -10,9 +14,10 @@ async function fetchParse(appId: string): Promise<unknown> {
   return body;
 }
 
-function start() {
+async function start() {
   if (!/^https:\/\/store\.steampowered\.com\/app\/\d+/.test(location.href)) return;
-  run(document, location.href, localStorage, fetchParse);
+  await run(document, location.href, localStorage, fetchParse);
+  await checkForUpdate(document, localStorage, VERSION, () => backend.latest_release(), RELEASES);
 }
 
 export default async function main() {

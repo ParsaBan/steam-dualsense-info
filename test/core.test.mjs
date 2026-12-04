@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  getAppId, titleFromWikiUrl, parseInput, plainText, buildRows, resultFromParse,
+  getAppId, titleFromWikiUrl, parseInput, plainText, buildRows, resultFromParse, compareVersions,
 } from '../src/core.js';
 
 const fixture = (name) => readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8');
@@ -53,6 +53,13 @@ test('parse response as an already-parsed object', () => {
   const r = resultFromParse(JSON.parse(fixture('Cyberpunk_2077')));
   assert.equal(r.status, 'ok');
   assert.equal(r.title, 'Cyberpunk 2077');
+});
+
+test('version comparison', () => {
+  assert.equal(compareVersions('v1.0.10', '1.0.9'), 1);
+  assert.equal(compareVersions('1.0.3', 'v1.0.3'), 0);
+  assert.equal(compareVersions('v1.0.3', '1.1.0'), -1);
+  assert.equal(compareVersions('v2.0.0', '1.9.9'), 1);
 });
 
 test('missing page', () => {

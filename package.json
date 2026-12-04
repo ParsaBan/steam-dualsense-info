@@ -1,6 +1,6 @@
 {
   "name": "steam-dualsense-info",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "DualSense feature support from PCGamingWiki on Steam store pages.",
   "license": "MIT",
   "type": "module",
