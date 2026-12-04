@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Steam DualSense Info
 // @namespace    https://github.com/ParsaBan/steam-dualsense-info
-// @version      1.0.4
+// @version      1.0.5
 // @description  Shows DualSense feature support from PCGamingWiki on Steam store pages.
 // @match        https://store.steampowered.com/app/*
 // @noframes
@@ -9,8 +9,8 @@
 // @connect      www.pcgamingwiki.com
 // @homepageURL  https://github.com/ParsaBan/steam-dualsense-info
 // @supportURL   https://github.com/ParsaBan/steam-dualsense-info/issues
-// @updateURL    https://raw.githubusercontent.com/ParsaBan/steam-dualsense-info/main/dist/steam-dualsense-info.user.js
-// @downloadURL  https://raw.githubusercontent.com/ParsaBan/steam-dualsense-info/main/dist/steam-dualsense-info.user.js
+// @updateURL    https://github.com/ParsaBan/steam-dualsense-info/releases/latest/download/steam-dualsense-info.user.js
+// @downloadURL  https://github.com/ParsaBan/steam-dualsense-info/releases/latest/download/steam-dualsense-info.user.js
 // @license      MIT
 // ==/UserScript==
 

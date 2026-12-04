@@ -11,9 +11,9 @@ Data is read live from the game's PCGamingWiki page and cached for 12 hours.
 ### Browser
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
-2. Open [steam-dualsense-info.user.js](https://raw.githubusercontent.com/ParsaBan/steam-dualsense-info/main/dist/steam-dualsense-info.user.js) and click Install.
+2. Open [steam-dualsense-info.user.js](https://github.com/ParsaBan/steam-dualsense-info/releases/latest/download/steam-dualsense-info.user.js) and click Install.
 
-The script updates itself from this repo.
+The script updates itself from the latest release.
 
 ### Steam client
 

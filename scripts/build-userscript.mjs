@@ -15,7 +15,9 @@ for (const [file, re] of Object.entries(others)) {
   }
 }
 const repo = repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
-const raw = `${repo.replace('github.com', 'raw.githubusercontent.com')}/main/dist/steam-dualsense-info.user.js`;
+// Updates come from the latest tagged release, not the main branch, so a push to
+// main never reaches users until it is released.
+const raw = `${repo}/releases/latest/download/steam-dualsense-info.user.js`;
 
 const header = `// ==UserScript==
 // @name         Steam DualSense Info

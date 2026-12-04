@@ -4,7 +4,7 @@
 import { run, checkForUpdate } from '../../src/core.js';
 
 // Kept in sync with package.json and millennium.toml by scripts/build-userscript.mjs.
-const VERSION = '1.0.4';
+const VERSION = '1.0.5';
 const RELEASES = 'https://github.com/ParsaBan/steam-dualsense-info/releases';
 
 // Millennium parses JSON-looking return values, so the body may arrive as an object.
