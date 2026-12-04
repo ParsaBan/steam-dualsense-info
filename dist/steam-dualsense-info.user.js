@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Steam DualSense Info
 // @namespace    https://github.com/ParsaBan/steam-dualsense-info
-// @version      1.0.2
+// @version      1.0.3
 // @description  Shows DualSense feature support from PCGamingWiki on Steam store pages.
 // @match        https://store.steampowered.com/app/*
 // @noframes
@@ -21,6 +21,7 @@
 const PCGW = 'https://www.pcgamingwiki.com';
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const PANEL_ID = 'sdi-panel';
+const TIP_ID = 'sdi-tip';
 
 // Rows shown in the panel: [label, wiki field, extra field shown after the value].
 const ROWS = [
@@ -170,7 +171,55 @@ const CSS = `
 #${PANEL_ID} .sdi-foot{margin-top:6px;font-size:11px}
 #${PANEL_ID} .sdi-foot a{color:#66c0f4}
 #${PANEL_ID} .sdi-msg{font-size:12px;color:#8f98a0}
+#${TIP_ID}{position:fixed;z-index:10000;max-width:280px;padding:6px 8px;border-radius:3px;
+  background:#3d4450;color:#dcdedf;font-size:12px;line-height:16px;white-space:normal;
+  overflow-wrap:break-word;box-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}
+#${TIP_ID}[hidden]{display:none}
 `;
+
+// Steam's client clips multi-line native `title` tooltips, so notes use this one.
+function tooltip(doc) {
+  let tip = doc.getElementById(TIP_ID);
+  if (!tip) {
+    tip = el(doc, 'div');
+    tip.id = TIP_ID;
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    doc.body.appendChild(tip);
+    const hide = () => { tip.hidden = true; };
+    doc.defaultView.addEventListener('scroll', hide, { passive: true, capture: true });
+    doc.defaultView.addEventListener('resize', hide);
+  }
+  return tip;
+}
+
+function showTip(doc, target) {
+  const tip = tooltip(doc);
+  const win = doc.defaultView;
+  tip.textContent = target.dataset.note;
+  tip.hidden = false;
+  const r = target.getBoundingClientRect();
+  const t = tip.getBoundingClientRect();
+  const margin = 6;
+  let top = r.bottom + margin;
+  if (top + t.height > win.innerHeight - margin) top = r.top - t.height - margin;
+  const left = Math.min(Math.max(margin, r.right - t.width), win.innerWidth - t.width - margin);
+  tip.style.top = `${Math.max(margin, top)}px`;
+  tip.style.left = `${left}px`;
+}
+
+function attachNote(doc, target, note) {
+  target.classList.add('sdi-note');
+  target.dataset.note = note;
+  target.tabIndex = 0;
+  target.setAttribute('aria-describedby', TIP_ID);
+  const show = () => showTip(doc, target);
+  const hide = () => { tooltip(doc).hidden = true; };
+  target.addEventListener('mouseenter', show);
+  target.addEventListener('focus', show);
+  target.addEventListener('mouseleave', hide);
+  target.addEventListener('blur', hide);
+}
 
 function el(doc, tag, cls, text) {
   const e = doc.createElement(tag);
@@ -239,7 +288,7 @@ function render(doc, appId, result) {
       const label = el(doc, 'span', 'sdi-label', row.label);
       const val = el(doc, 'span', 'sdi-val');
       const v = el(doc, 'span', `sdi-${row.state}`, row.text);
-      if (row.note) { v.classList.add('sdi-note'); v.title = row.note; }
+      if (row.note) attachNote(doc, v, row.note);
       val.append(v);
       if (row.extra) val.append(el(doc, 'span', 'sdi-extra', row.extra));
       r.append(label, val);
